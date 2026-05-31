@@ -1,11 +1,94 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
+    <title>User Profile</title>
+</head>
+<body>
+
+    <div class="page-container">
+
+        <div class="profile-container">
+
+            <div class="profile-header">
+                <h1 class="profile-title">
+                    User Profile
+                </h1>
+            </div>
+
+            <div class="profile-content">
+
+                <div class="avatar-section">
+
+                    <% if (user.avatar) { %>
+                        <img
+                            src="<%= user.avatar %>"
+                            alt="User Avatar"
+                            class="profile-avatar"
+                            id="profile-avatar"
+                        >
+                    <% } else { %>
+                        <div
+                            class="avatar-placeholder"
+                            id="avatar-placeholder"
+                        >
+                            No Avatar
+                        </div>
+                    <% } %>
+
+                </div>
+
+                <div class="user-info">
+
+                    <div class="info-group">
+                        <span class="info-label">Name:</span>
+                        <span class="info-value">
+                            <%= user.name %>
+                        </span>
+                    </div>
+
+                    <div class="info-group">
+                        <span class="info-label">Age:</span>
+                        <span class="info-value">
+                            <%= user.age %>
+                        </span>
+                    </div>
+
+                    <div class="info-group">
+                        <span class="info-label">Email:</span>
+                        <span class="info-value">
+                            <%= user.email %>
+                        </span>
+                    </div>
+
+                    <div class="info-group">
+                        <span class="info-label">ID:</span>
+                        <span class="info-value">
+                            <%= user._id %>
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="profile-actions">
+
+                <a
+                    href="/logout"
+                    class="logout-button"
+                    id="logout-button"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
 </html>

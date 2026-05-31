@@ -9,6 +9,19 @@ var usersRouter = require('./routes/users');
 
 var app = express();
 
+const mongoose = require('mongoose');
+const AuthService = require('./services/Auth.service');
+const userModel = require('./model/userModel');
+mongoose.connect('mongodb+srv://sudo93:sudo93@training.urq3yob.mongodb.net/users?appName=training')
+
+app.locals.models = {
+  users: userModel,
+}
+
+app.locals.services = {
+  auth: new AuthService(app.locals.models),
+}
+
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
