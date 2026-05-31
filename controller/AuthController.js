@@ -27,6 +27,33 @@ class AuthController {
             res.status(400).json({ error : error.message })
         }
     }
+
+    async PostRegInfo(req, res) {
+        try {
+            const newUser = await req.app.locals.services.auth.PostRegInfo(req.body);
+            res.redirect('/');
+        } catch (error) {
+            res.status(400).json({ error : error.message });
+        }
+    }
+
+    async PostLoginInfo(req, res) {
+        try {
+            const user = await req.app.locals.services.auth.PostLoginInfo(req.body);
+            res.redirect('/');
+        } catch (error) {
+            res.status(400).json({ error : error.message });
+        }
+    }
+
+    async PostLogoutInfo(req, res) {
+        try {
+            const user = await req.app.locals.services.auth.PostLogoutInfo();
+            res.redirect('/register');
+        } catch (error) {
+            res.status(400).json({ error : error.message });
+        }
+    }
 }
 
 module.exports.authcontroller = new AuthController();

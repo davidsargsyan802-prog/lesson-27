@@ -28,7 +28,7 @@ const UserSchema = new Schema({
     },
     avatar : String,
 }, {
-    timeseries : true,
+    timestamps : true,
 })
 
 module.exports = model('users', UserSchema);
