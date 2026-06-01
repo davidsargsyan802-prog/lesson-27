@@ -30,7 +30,7 @@ class AuthController {
 
     async PostRegInfo(req, res) {
         try {
-            const newUser = await req.app.locals.services.auth.PostRegInfo(req.body);
+            const newUser = await req.app.locals.services.auth.PostRegInfo(req.body, req.file);
             res.redirect('/');
         } catch (error) {
             res.status(400).json({ error : error.message });

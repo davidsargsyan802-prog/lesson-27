@@ -10,13 +10,14 @@ class AuthService {
         return user
     }
 
-    async PostRegInfo(body){
+    async PostRegInfo(body, file){
         
         const hashed = await bcrypt.hash(body.password, 10)
 
         const newUser = await this.model.users.create({
             ...body,
             password: hashed,
+            avatar: file ? '/uploads/' + file.filename : null
         });
         return newUser;
     }
